@@ -16,10 +16,12 @@ class View {
         }
     }
 
- public function  prepareAnimalPage($name, $species){
-        $this->title = "Page sur ".$name;
-        $this->content = $name." est un animal de l'espèce ".$species;
+ public function  prepareAnimalPage(Animal $animal){
+        $this->title = "Page sur ".$animal->getName();
+        $this->content = $animal->getName()." est un animal de l'espèce ".$animal->getSpecies()." et a ".$animal->getAge()." ans.";
     }
+
+
     public function render(){
         echo <<<HTML
 <!DOCTYPE html>

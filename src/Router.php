@@ -8,7 +8,7 @@
       $view = new View();
       $controller = new Controller($view);
     // $view->prepareTestPage();
-      $controller->showInformation("felixfc");
+      $controller->showInformation("denver");
       $view->render();
      
     }
