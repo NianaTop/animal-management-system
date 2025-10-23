@@ -4,10 +4,11 @@
 
     
 
-    public function main(){
-       $view = new View();
+    public function main(){   
+      $view = new View();
+      $controller = new Controller($view);
     // $view->prepareTestPage();
-      $view->prepareAnimalPage("Médor", "chien");
+      $controller->showInformation("felixfc");
       $view->render();
      
     }

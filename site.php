@@ -5,6 +5,7 @@
  */
 set_include_path("./src");
 require_once("View/View.php");
+require_once("control/Controller.php");
 /* Inclusion des classes utilisées dans ce fichier */
 require_once("Router.php");
 

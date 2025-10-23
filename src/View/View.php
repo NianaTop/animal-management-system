@@ -38,5 +38,9 @@ HTML;
     }
 
    
-  
+   public function  prepareUnknownAnimalPage(){
+        $this->title = "ERREUR";
+        $this->content = "Animal Inconnu";
+    }
+
 }
