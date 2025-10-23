@@ -13,8 +13,8 @@ class View {
 
   public function prepareTestPage(){
         if ($this->title == "" && $this->content == "") {
-            $this->title = "SITE SUR LES ANIMEAUX";
-            $this->content = "LA LISTE DES ANIMEAUX";
+            $this->title = "SITE SUR LES ANIMAUX";
+            $this->content = "LA LISTE DES ANIMAUX";
         }
     }
 

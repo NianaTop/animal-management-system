@@ -1,9 +1,11 @@
 <?php
 
  class Router{
-    public function main(){   
+    public function main(AnimalStorage  $AnimalStoragepassed){   
       $view = new View($this);
-      $controller = new Controller($view);
+      $AnimalStorage = $AnimalStoragepassed;
+      $controller = new Controller($view,$AnimalStorage);
+
     // $view->prepareTestPage();
       //$controller->showInformation("denver");
       if(key_exists("action",$_GET) && $_GET["action"]= "liste"){

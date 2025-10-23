@@ -1,26 +1,23 @@
 <?php
 class Controller{
-    public function __construct(View $view) {
+    public function __construct(View $view, AnimalStorage $animalsTab) {
         $this->view = $view;
-        $this->animalsTab=array(
-                            'medor' => new Animal('Médor', 'chien',2),
-                            'felix' => new Animal('Félix', 'chat',1),
-                            'denver' => new Animal('Denver', 'dinosaure',150),
-                        );
+        $this->animalStorage=$animalsTab;
     }
 
     public function showInformation($id) {
-        foreach($this->animalsTab as $idAnimal => $animal){
-            if($id==$idAnimal){
-                  $this->view->prepareAnimalPage($animal); 
-                return;
-                }
-        }
-         $this->view->prepareUnknownAnimalPage(); 
+       $animal =  $this->animalStorage->read($id);
+       if($animal!=null){
+            $this->view->prepareAnimalPage($animal); 
+       }else{
+                $this->view->prepareUnknownAnimalPage(); 
+       }
+     
 	  
     }
 
       public function showList(){
-        $this->view->prepareListPage( $this->animalsTab);
+        $animals =  $this->animalStorage->readAll();
+        $this->view->prepareListPage( $animals);
     }
 }
