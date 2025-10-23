@@ -1,11 +1,14 @@
 <?php
 
  class Router{
-    public function __construct() {
-       
-    }
+
+    
 
     public function main(){
-        echo "hello world";
+       $view = new View();
+    // $view->prepareTestPage();
+      $view->prepareAnimalPage("Médor", "chien");
+      $view->render();
+     
     }
 }
