@@ -13,7 +13,12 @@
           case 'listeAnimaux':
             $controller->showList();
             break;
-          
+          case 'nouveau':
+            $controller->createNewAnimal();
+            break;
+          case 'sauverNouveau':
+            $controller->saveNewAnimal($_POST);
+            break;
           default:
             $controller->showHomePage();
             break;
@@ -24,16 +29,24 @@
         $controller->showHomePage();
         
       }
+
       if(key_exists("voir",$_GET)){
         $controller->showInformation($_GET["voir"]);
       }
       
-      $view->render();
-      
-      
+      $view->render();      
     }
 
     public function getAnimalURL($id){
         return "site.php?voir=$id";
       }
+
+       public function getAnimalCreationURL(){
+        return " site.php?action=nouveau";
+      }
+
+       public function getAnimalSaveURL(){
+        return "site.php?action=sauverNouveau";
+      }
+
 }

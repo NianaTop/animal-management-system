@@ -10,7 +10,9 @@ class View {
         $this->liste="";
         $this->menu = [
             ['url' => 'site.php', 'texte' => 'Accueil'],
-            ['url' => 'site.php?action=listeAnimaux', 'texte' => 'Liste des animaux']
+            ['url' => 'site.php?action=listeAnimaux', 'texte' => 'Liste des animaux'],
+            ['url' => 'site.php?action=nouveau', 'texte' => 'creer un nouveau animal'],
+            ['url' => 'site.php?action=sauverNouveau', 'texte' => 'recevoir les donnees']
         ];
 
     }
@@ -75,4 +77,23 @@ HTML;
 	$this->content = '<pre>'.htmlspecialchars(var_export($variable, true)).'</pre>';
 }
 
+
+
+   public function prepareAnimalCreationPage() {
+        $url=$this->routeur->getAnimalSaveURL();
+    $form=<<< form
+    	<form action="$url" method="post">
+		<label for="nom">Nom : </label>
+		<input type="text" name="nom"><br>
+		<label for="espece">Espece : </label>
+		<input type="text" name="espece"><br>
+		<label for="age">Age : </label>
+		<input type="text" name="age"><br>
+        <input type="submit" >
+	</form>
+
+form;
+$this->title="creer un nouveau animal";
+$this->content=$form;
+}
 }

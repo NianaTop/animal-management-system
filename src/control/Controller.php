@@ -25,4 +25,14 @@ class Controller{
         $animals =  $this->animalStorage->readAll();
         $this->view->prepareTestPage( $animals);
     }
+
+      public function createNewAnimal(){
+        $this->view->prepareAnimalCreationPage();
+    }
+
+    public function saveNewAnimal(array $data){
+        $newAnimal= new Animal($data["nom"],$data["espece"],$data["age"]);
+       $id=$this->animalStorage->create($newAnimal);
+        $this->view->prepareAnimalPage($newAnimal);
+    }
 }
