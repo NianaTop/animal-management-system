@@ -21,4 +21,17 @@ class AnimalStorageStub implements AnimalStorage{
      public function readAll(){
         return  $this->animalsTab;
      }
+
+        public function create(Animal $a){
+            throw new Exception("Error Processing Request", 1);
+             
+        }
+    public function delete($id){
+         throw new Exception("Error Processing Request", 1);
+            
+    }
+    public function update($id, Animal $a){
+         throw new Exception("Error Processing Request", 1);
+            
+    }
 }

@@ -9,15 +9,17 @@ require_once("control/Controller.php");
 require_once("model/Animal.php");
 require_once("model/AnimalStorage.php");
 require_once("model/AnimalStorageStub.php");
+require_once("model/AnimalStorageSession.php");
 /* Inclusion des classes utilisées dans ce fichier */
 require_once("Router.php");
-
+session_name("AnimalStorageSession");
+session_start();
 /*
  * Cette page est simplement le point d'arrivée de l'internaute
  * sur notre site. On se contente de créer un routeur
  * et de lancer son main.
  */
-$AnimalStorage = new AnimalStorageStub();
+$AnimalStorage = new AnimalStorageSession();
 $router = new Router();
 $router->main($AnimalStorage );
 ?>

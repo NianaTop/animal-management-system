@@ -2,25 +2,36 @@
 class View {
     private $title;
     private $content;
-
+    private $menu;
     public function __construct(Router $routeur) {
         $this->routeur=$routeur;
         $this->title = "";
         $this->content = "";
         $this->liste="";
+        $this->menu = [
+            ['url' => 'site.php', 'texte' => 'Accueil'],
+            ['url' => 'site.php?action=listeAnimaux', 'texte' => 'Liste des animaux']
+        ];
+
     }
 
 
   public function prepareTestPage(){
         if ($this->title == "" && $this->content == "") {
             $this->title = "SITE SUR LES ANIMAUX";
-            $this->content = "LA LISTE DES ANIMAUX";
+           
+            foreach($this->menu as $tab){
+            $url=$tab["url"];
+            $texte=$tab["texte"];
+            $this->content.="<li><a href=$url>".$texte."</a></li>";
+        }
         }
     }
 
  public function  prepareAnimalPage(Animal $animal){
+        $this->prepareTestPage();
         $this->title = "Page sur ".$animal->getName();
-        $this->content = $animal->getName()." est un animal de l'espèce ".$animal->getSpecies()." et a ".$animal->getAge()." ans.";
+        $this->content.= $animal->getName()." est un animal de l'espèce ".$animal->getSpecies()." et a ".$animal->getAge()." ans.";
     }
 
 
@@ -59,6 +70,9 @@ HTML;
         $this->liste.="</ul>";
     } 
 
-   
+   public function prepareDebugPage($variable) {
+	$this->title = 'Debug';
+	$this->content = '<pre>'.htmlspecialchars(var_export($variable, true)).'</pre>';
+}
 
 }

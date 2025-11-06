@@ -20,4 +20,9 @@ class Controller{
         $animals =  $this->animalStorage->readAll();
         $this->view->prepareListPage( $animals);
     }
+
+     public function showHomePage(){
+        $animals =  $this->animalStorage->readAll();
+        $this->view->prepareTestPage( $animals);
+    }
 }
