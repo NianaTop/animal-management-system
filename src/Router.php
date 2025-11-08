@@ -41,6 +41,15 @@
         return "site.php?voir=$id";
       }
 
+        public function getHomePageUrl(){
+        return "site.php";
+      }
+
+        public function getListPageUrl(){
+        return "site.php?action=listeAnimaux";
+      }
+
+
        public function getAnimalCreationURL(){
         return " site.php?action=nouveau";
       }

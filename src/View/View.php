@@ -3,30 +3,33 @@ class View {
     private $title;
     private $content;
     private $menu;
+    private $menuContent;
     public function __construct(Router $routeur) {
         $this->routeur=$routeur;
         $this->title = "";
         $this->content = "";
         $this->liste="";
+        $this->menuContent="";
         $this->menu = [
-            ['url' => 'site.php', 'texte' => 'Accueil'],
-            ['url' => 'site.php?action=listeAnimaux', 'texte' => 'Liste des animaux'],
-            ['url' => 'site.php?action=nouveau', 'texte' => 'creer un nouveau animal'],
-            ['url' => 'site.php?action=sauverNouveau', 'texte' => 'recevoir les donnees']
+            ['url' => $this->routeur->getHomePageUrl(), 'texte' => 'Accueil'],
+            ['url' => $this->routeur->getListPageUrl(), 'texte' => 'Liste des animaux'],
+            ['url' =>  $this->routeur->getAnimalCreationURL(), 'texte' => 'creer un nouveau animal'],
+            ['url' =>  $this->routeur->getAnimalSaveURL(), 'texte' => 'recevoir les donnees']
         ];
 
     }
 
 
   public function prepareTestPage(){
+        foreach($this->menu as $tab){
+            $url=$tab["url"];
+            $texte=$tab["texte"];
+            $this->menuContent.="<a href=$url>".$texte."</a>     ";
+        }
         if ($this->title == "" && $this->content == "") {
             $this->title = "SITE SUR LES ANIMAUX";
            
-            foreach($this->menu as $tab){
-            $url=$tab["url"];
-            $texte=$tab["texte"];
-            $this->content.="<li><a href=$url>".$texte."</a></li>";
-        }
+        
         }
     }
 
@@ -39,19 +42,133 @@ class View {
 
     public function render(){
         echo <<<HTML
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{$this->title}</title>
-</head>
-<body>
-    <h1>{$this->title}</h1>
-    <p>{$this->content}</p>
-     <p>{$this->liste}</p>
-</body>
-</html>
+<!DOCTYPE html> 
+<html lang="fr"> 
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <title>{$this->title}</title> 
+       <Style>
+
+       
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        
+        section {
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        h1 {
+            color: #000000ff;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+
+        .animal-list ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .animal-list li {
+            margin: 10px 0;
+        }
+
+        .animal-list a {
+            text-decoration: none;
+            color: #4CAF50;
+        }
+
+        .animal-list a:hover {
+            text-decoration: underline;
+        }
+
+    
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        form input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        form input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        form input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        /* Erreur */
+        .error {
+            color: red;
+            font-size: 1.1em;
+        }
+       </Style>
+        </head> 
+        <body> 
+
+            <header> 
+                <h1>{$this->title}</h1> 
+            </header> 
+            <nav> {$this->menuContent} </nav> 
+            <section> 
+                <div class="error">{$this->content}</div> 
+                <div class="animal-list">{$this->liste}</div> 
+            </section> 
+        </body> 
+                </html>
 HTML;
     }
 
@@ -77,23 +194,50 @@ HTML;
 	$this->content = '<pre>'.htmlspecialchars(var_export($variable, true)).'</pre>';
 }
 
-
-
-   public function prepareAnimalCreationPage() {
-        $url=$this->routeur->getAnimalSaveURL();
-    $form=<<< form
-    	<form action="$url" method="post">
-		<label for="nom">Nom : </label>
-		<input type="text" name="nom"><br>
-		<label for="espece">Espece : </label>
-		<input type="text" name="espece"><br>
-		<label for="age">Age : </label>
-		<input type="text" name="age"><br>
-        <input type="submit" >
-	</form>
-
-form;
-$this->title="creer un nouveau animal";
-$this->content=$form;
+  /* public function prepareCreationErrorPage($data) {
+    $url=$this->routeur->getAnimalSaveURL();
+	$this->title = 'Error';
+	$this->content = "L'animal doit avoir un nom, un espece et un age superieur ou agale a 0";
+ 
+$this->content.=$form;
 }
+*/
+
+
+public function prepareAnimalCreationPage($error = '',$data='') {
+    $this->prepareTestPage();
+    $url = $this->routeur->getAnimalSaveURL();
+
+    if (!empty($error)) {
+        $errorDisplay = "<div class='error'>$error</div>";
+    } else {
+        $errorDisplay = '';
+    }
+
+    $name = htmlspecialchars($data['nom'] ?? '',ENT_QUOTES|ENT_SUBSTITUTE|ENT_HTML5, 'UTF-8');
+    $espece = htmlspecialchars($data['espece'] ?? '', ENT_QUOTES|ENT_SUBSTITUTE|ENT_HTML5, 'UTF-8');
+    $age = htmlspecialchars($data['age'] ?? '', ENT_QUOTES|ENT_SUBSTITUTE|ENT_HTML5, 'UTF-8');
+
+   
+    $form = <<<form
+    <form action="$url" method="post">
+        <label for="nom">Nom : </label>
+        <input type="text" name="nom" value="{$name}"><br>
+        
+        <label for="espece">Espèce : </label>
+        <input type="text" name="espece" value="{$espece}"><br>
+        
+        <label for="age">Âge : </label>
+        <input type="text" name="age" value="{$age}"><br>
+        
+        <input type="submit" value="Créer">
+    </form>
+    $errorDisplay
+form;
+
+    $this->title = "Créer un nouvel animal";
+    $this->content = $form;
+}
+
+
 }
