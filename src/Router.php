@@ -58,4 +58,9 @@
         return "site.php?action=sauverNouveau";
       }
 
+      public function postRedirect($url, $feedback){
+        header("HTTP/1.1 303 See Other");
+        header("Location: $url");
+      }
+
 }

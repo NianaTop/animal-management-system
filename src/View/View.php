@@ -243,6 +243,10 @@ form;
     $this->title = "Créer un nouvel animal";
     $this->content = $form;
 }
-
+    public function displayAnimalCreationSuccess($id){
+        $url=$this->routeur->getAnimalURL($id);
+        $feedback="succes";
+        $this->routeur->postRedirect($url, $feedback);
+    }
 
 }

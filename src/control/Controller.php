@@ -42,7 +42,7 @@ class Controller{
      $newAnimal = $animalBuild->createAnimal();
        $id = $this->animalStorage->create($newAnimal);
        
-      $this->view->prepareAnimalPage($newAnimal);
+      $this->view->displayAnimalCreationSuccess($id);
     }
 }
 
