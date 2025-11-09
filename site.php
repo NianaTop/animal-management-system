@@ -10,7 +10,7 @@ require_once("model/Animal.php");
 require_once("model/AnimalStorage.php");
 require_once("model/AnimalStorageStub.php");
 require_once("model/AnimalStorageSession.php");
-
+require_once("model/AnimalBuilder.php");
 /* Inclusion des classes utilisées dans ce fichier */
 require_once("Router.php");
 session_name("AnimalStorageSession");

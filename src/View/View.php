@@ -150,7 +150,7 @@ class View {
             background-color: #45a049;
         }
 
-        /* Erreur */
+      
         .error {
             color: red;
             font-size: 1.1em;
@@ -203,32 +203,37 @@ $this->content.=$form;
 }
 */
 
-
-public function prepareAnimalCreationPage($error = '',$data='') {
+public function prepareAnimalCreationPage(AnimalBuilder $animal = null) {
     $this->prepareTestPage();
     $url = $this->routeur->getAnimalSaveURL();
-
-    if (!empty($error)) {
-        $errorDisplay = "<div class='error'>$error</div>";
-    } else {
-        $errorDisplay = '';
+    $errorDisplay = '';
+    
+    if ($animal != null) {
+        $error = $animal->getError();
+        $data = $animal->getData();
+        if (!empty($error)) {
+            $errorDisplay = "<div class='error'>$error</div>";
+        }
     }
 
-    $name = htmlspecialchars($data['nom'] ?? '',ENT_QUOTES|ENT_SUBSTITUTE|ENT_HTML5, 'UTF-8');
-    $espece = htmlspecialchars($data['espece'] ?? '', ENT_QUOTES|ENT_SUBSTITUTE|ENT_HTML5, 'UTF-8');
-    $age = htmlspecialchars($data['age'] ?? '', ENT_QUOTES|ENT_SUBSTITUTE|ENT_HTML5, 'UTF-8');
+    $name = htmlspecialchars($data[AnimalBuilder::NAME_REF] ?? '', ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+    $espece = htmlspecialchars($data[AnimalBuilder::SPECIES_REF] ?? '', ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+    $age = htmlspecialchars($data[AnimalBuilder::AGE_REF] ?? '', ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+    
+    $champName = AnimalBuilder::NAME_REF;
+    $champSpecies = AnimalBuilder::SPECIES_REF;
+    $champAge = AnimalBuilder::AGE_REF;
 
-   
     $form = <<<form
     <form action="$url" method="post">
-        <label for="nom">Nom : </label>
-        <input type="text" name="nom" value="{$name}"><br>
+        <label for="{$champName}">{$champName} : </label>
+        <input type="text" name="{$champName}" value="{$name}"><br>
         
-        <label for="espece">Espèce : </label>
-        <input type="text" name="espece" value="{$espece}"><br>
+        <label for="{$champSpecies}">{$champSpecies} : </label>
+        <input type="text" name="{$champSpecies}" value="{$espece}"><br>
         
-        <label for="age">Âge : </label>
-        <input type="text" name="age" value="{$age}"><br>
+        <label for="{$champAge}">{$champAge} : </label>
+        <input type="text" name="{$champAge}" value="{$age}"><br>
         
         <input type="submit" value="Créer">
     </form>
