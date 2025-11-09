@@ -4,8 +4,10 @@ class View {
     private $content;
     private $menu;
     private $menuContent;
-    public function __construct(Router $routeur) {
+    private $feedback;
+    public function __construct(Router $routeur, $feedback) {
         $this->routeur=$routeur;
+        $this->feedback=$feedback;
         $this->title = "";
         $this->content = "";
         $this->liste="";
@@ -18,7 +20,7 @@ class View {
         ];
 
     }
-
+    
 
   public function prepareTestPage(){
         foreach($this->menu as $tab){
@@ -161,6 +163,7 @@ class View {
 
             <header> 
                 <h1>{$this->title}</h1> 
+                <p>{$this->feedback}</p>
             </header> 
             <nav> {$this->menuContent} </nav> 
             <section> 
@@ -245,7 +248,7 @@ form;
 }
     public function displayAnimalCreationSuccess($id){
         $url=$this->routeur->getAnimalURL($id);
-        $feedback="succes";
+        $feedback="creation d'un nouveau animal reussi";
         $this->routeur->postRedirect($url, $feedback);
     }
 

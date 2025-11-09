@@ -1,8 +1,14 @@
 <?php
 
  class Router{
-    public function main(AnimalStorage  $AnimalStoragepassed){   
-      $view = new View($this);
+    public function main(AnimalStorage  $AnimalStoragepassed){ 
+      $feedback="";
+
+        if (isset($_SESSION['feedback'])) {
+          $feedback=$_SESSION['feedback'];
+            unset($_SESSION['feedback']);  
+        }  
+      $view = new View($this,$feedback);
       $AnimalStorage = $AnimalStoragepassed;
       $controller = new Controller($view,$AnimalStorage);
 
@@ -33,6 +39,7 @@
       if(key_exists("voir",$_GET)){
         $controller->showInformation($_GET["voir"]);
       }
+    
       
       $view->render();      
     }
@@ -59,6 +66,7 @@
       }
 
       public function postRedirect($url, $feedback){
+        $_SESSION['feedback']=$feedback;
         header("HTTP/1.1 303 See Other");
         header("Location: $url");
       }
