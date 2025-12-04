@@ -1,6 +1,6 @@
 <?php
 class Animal{
-    private string $name,$species;
+    private string $name,$species,$image;
     private int $age;
     public function __construct(string $name, string $species, int $age) {
         $this->name = $name;
