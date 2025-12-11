@@ -47,7 +47,7 @@ class ApiView{
     public function displayAnimalCreationSuccess($id){}
 
     
-    private function render(int $httpCode, array $data){
+    public  function render(int $httpCode, array $data){
         // Envoie le code de statut HTTP approprié
         http_response_code($httpCode);
         // Affiche la représentation JSON

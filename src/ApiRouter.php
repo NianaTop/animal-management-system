@@ -1,5 +1,4 @@
 <?php
-
 class ApiRouter{
 
     public function main(AnimalStorage $AnimalStoragePassed) {
@@ -27,6 +26,4 @@ class ApiRouter{
 
         }
     }
-    
-
 }
