@@ -24,8 +24,9 @@ class AnimalStorageMySQL implements AnimalStorage {
     
     return new Animal(
         $row['name'],
-                $row['species'],
-                $row['age'],
+        $row['species'],
+        $row['age'],
+        $row['image'],
     );
 }
     
@@ -41,6 +42,7 @@ class AnimalStorageMySQL implements AnimalStorage {
                 $row['name'],
                 $row['species'],
                 $row['age'],
+                $row['image'],
             );
             $animals[$row['id']] = $animal;
         }
@@ -50,7 +52,19 @@ class AnimalStorageMySQL implements AnimalStorage {
     }
     
     public function create(Animal $a) {
-        throw new Exception("not implemented yet");
+        $stmt = $this->pdo->prepare(
+            "INSERT INTO animals (name, species, age, image) 
+             VALUES (:nom, :espece, :age, :image)"
+        );
+        
+        $stmt->execute(array(
+            ':nom' => $a->getName(),
+            ':espece' => $a->getSpecies(),
+            ':age' => $a->getAge(),
+            ':image' => $a->getImage()
+        ));
+        
+        return $this->pdo->lastInsertId();
     }
     
     public function delete($id) {
