@@ -40,13 +40,14 @@ class View {
 
 public function prepareAnimalPage(Animal $animal){
     $this->title = "Page sur ".$animal->getName(); 
-
-    
     $this->content = $animal->getName()." est un animal de l'espèce ".$animal->getSpecies()." et a ".$animal->getAge()." ans.";
-
-    $imagePath =$animal->getImagePath(); 
-    echo($imagePath);
-    $this->content .= "<br><img src='$imagePath' alt='".$animal->getName()."'>";  
+    $imagePath = $animal->getImagePath();
+    
+    if (!empty($imagePath) && file_exists($imagePath)) {
+        $this->content .= "<br><img src='".$imagePath."' alt='".$animal->getName()."' style='max-width: 300px;'>";
+    } else {
+        $this->content .= "<br><p>Pas d'image disponible pour cet animal</p>";
+    }
 }
 
 

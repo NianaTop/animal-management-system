@@ -21,11 +21,11 @@ class AnimalBuilder {
         return $this->error;
     }
 
-    public function createAnimal() {
+    public function createAnimal($imagePath = null) {
         $this->data[self::NAME_REF] = htmlspecialchars($this->data[self::NAME_REF], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
         $this->data[self::SPECIES_REF] = htmlspecialchars($this->data[self::SPECIES_REF], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
         $this->data[self::AGE_REF] = htmlspecialchars($this->data[self::AGE_REF], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
-        $imagePath = $this->handleImageUpload();  
+    
 
         $newAnimal = new Animal(
             $this->data[self::NAME_REF],
@@ -36,40 +36,82 @@ class AnimalBuilder {
 
         return $newAnimal;
     }
-
-     private function handleImageUpload() {
-        if (isset($_FILES[self::IMAGE_REF])  && $_FILES[self::IMAGE_REF]['error'] === UPLOAD_ERR_OK) {
-           $uploadDirectory = "./uploads/"; 
-        // if (!is_dir($uploadDirectory)) {
-        //     mkdir($uploadDirectory, 0755, true);  
-        // }
-           
-            $imageName = basename($_FILES[self::IMAGE_REF]['name']);
-
-
-        $imageName = preg_replace('/[^a-zA-Z0-9-_\.]/', '_', $imageName);
-
-        $imagePath = $uploadDirectory . $imageName;
-
-            $imageType = mime_content_type($_FILES[self::IMAGE_REF]['tmp_name']);
-            if (in_array($imageType, ['image/jpeg', 'image/png', 'image/gif']) && $_FILES[self::IMAGE_REF]['size'] <= 2 * 1024 * 1024) {
-                
-                if (move_uploaded_file($_FILES[self::IMAGE_REF]['tmp_name'], session_id()."up.png")) {
-                    return $imagePath;  
-                } else {
-                  
-                    $this->error .= "Erreur lors de l'upload de l'image. ";
-                    return null;
-                }
-            } else {
-               
-                $this->error .= "Le fichier n'est pas une image valide ou est trop volumineux. ";
-                return null;
-            }
-        } else {
-
+    public function handleImageUpload() {
+    
+        if (!isset($_FILES[self::IMAGE_REF])) {
+            return null; 
+        }
+        
+        $file = $_FILES[self::IMAGE_REF];
+        
+    
+        if ($file['error'] === UPLOAD_ERR_NO_FILE) {
+            return null; 
+        }
+        
+        
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            $this->addUploadError($file['error']);
             return null;
         }
+        
+        $uploadDirectory = "uploads/"; 
+        
+        if (!is_dir($uploadDirectory)) {
+            if (!mkdir($uploadDirectory, 0755, true)) {
+                $this->error .= "Erreur création dossier upload. ";
+                return null;
+            }
+        }
+        
+        $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+        $uniqueName = uniqid() . '.' . $extension;
+        $imagePath = $uploadDirectory . $uniqueName;
+        
+    
+        $tmpFile = $file['tmp_name'];
+        
+    
+        if (!file_exists($tmpFile)) {
+            $this->error .= "Fichier temporaire introuvable. ";
+            return null;
+        }
+        
+    
+        $imageType = $file['type'];
+        $allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+        
+        if (!$imageType || !in_array($imageType, $allowedTypes)) {
+            $this->error .= "Format d'image non valide. Types acceptés: JPEG, PNG, GIF. ";
+            return null;
+        }
+        
+    
+        if ($file['size'] > 2 * 1024 * 1024) {
+            $this->error .= "Image trop grande (max 2Mo). ";
+            return null;
+        }
+        
+        if (!move_uploaded_file($tmpFile, $imagePath)) {
+            $this->error .= "Erreur lors de l'enregistrement de l'image. ";
+            return null;
+        }
+        
+        return $imagePath;
+}
+
+    private function addUploadError($errorCode) {
+        $errors = [
+            1 => 'Fichier trop volumineux .',
+            2 => 'Fichier trop volumineux .',
+            3 => 'Upload interrompu.',
+            4 => 'Aucun fichier sélectionné.',
+            6 => 'Dossier temporaire manquant.',
+            7 => 'Erreur écriture disque.',
+            8 => 'Extension bloquée.'
+        ];
+        
+        $this->error .= $errors[$errorCode] ?? "Erreur upload (code: $errorCode). ";
     }
 
     public function isValid() {
