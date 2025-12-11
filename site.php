@@ -5,6 +5,7 @@
  */
 set_include_path("./src");
 require_once("View/View.php");
+
 require_once("control/Controller.php");
 require_once("model/Animal.php");
 require_once("model/AnimalStorage.php");
@@ -14,6 +15,7 @@ require_once("model/AnimalBuilder.php");
 require_once("model/AnimalStorageMySQL.php");
 /* Inclusion des classes utilisées dans ce fichier */
 require_once("Router.php");
+require_once("ApiRouter.php");
 session_name("AnimalStorageSession");
 session_start();
 /*
