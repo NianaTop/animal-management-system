@@ -1,6 +1,6 @@
 <?php
 class Controller{
-    public function __construct(View $view, AnimalStorage $animalsTab) {
+    public function __construct($view, AnimalStorage $animalsTab) {
         $this->view = $view;
         $this->animalStorage=$animalsTab;
     }
